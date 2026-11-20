@@ -1,6 +1,6 @@
 from pathlib import Path
 
-TEST = True
+TEST = False
 print(f"{TEST=}")
 
 day = Path(__file__).stem

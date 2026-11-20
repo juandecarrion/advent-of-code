@@ -4,9 +4,10 @@ from pathlib import Path
 TEST = False
 print(f"{TEST=}")
 
+parent = Path(__file__).parent
 day = Path(__file__).stem
 input_file = f"{day}.test.txt" if TEST else f"{day}.txt"
-input_str = open(input_file).read().rstrip()
+input_str = open(parent / input_file).read().rstrip()
 lines = input_str.split("\n")
 
 
@@ -22,7 +23,7 @@ def get_next_pos(pos):
     return (x - 1, y + 1) if x > 1 else (y + 1, 1)
 
 
-def test_get_next_pos(pos, next_pos):
+def tst_get_next_pos(pos, next_pos):
     assert get_next_pos(pos) == next_pos
 
 
@@ -38,15 +39,15 @@ def test_get_next_pos(pos, next_pos):
 """
 
 if TEST:
-    test_get_next_pos((1, 1), (2, 1))
-    test_get_next_pos((2, 1), (1, 2))
-    test_get_next_pos((1, 2), (3, 1))
-    test_get_next_pos((3, 1), (2, 2))
-    test_get_next_pos((2, 2), (1, 3))
-    test_get_next_pos((1, 3), (4, 1))
-    test_get_next_pos((4, 1), (3, 2))
-    test_get_next_pos((3, 2), (2, 3))
-    test_get_next_pos((2, 3), (1, 4))
+    tst_get_next_pos((1, 1), (2, 1))
+    tst_get_next_pos((2, 1), (1, 2))
+    tst_get_next_pos((1, 2), (3, 1))
+    tst_get_next_pos((3, 1), (2, 2))
+    tst_get_next_pos((2, 2), (1, 3))
+    tst_get_next_pos((1, 3), (4, 1))
+    tst_get_next_pos((4, 1), (3, 2))
+    tst_get_next_pos((3, 2), (2, 3))
+    tst_get_next_pos((2, 3), (1, 4))
 
 
 def get_next_value(value):
@@ -55,7 +56,7 @@ def get_next_value(value):
     return result
 
 
-def test_get_next_val(value, next_value):
+def tst_get_next_val(value, next_value):
     assert get_next_value(value) == next_value
 
 
@@ -72,12 +73,12 @@ def test_get_next_val(value, next_value):
 
 
 if TEST:
-    test_get_next_val(20151125, 31916031)
-    test_get_next_val(31916031, 18749137)
-    test_get_next_val(18749137, 16080970)
-    test_get_next_val(16080970, 21629792)
-    test_get_next_val(21629792, 17289845)
-    test_get_next_val(17289845, 24592653)
+    tst_get_next_val(20151125, 31916031)
+    tst_get_next_val(31916031, 18749137)
+    tst_get_next_val(18749137, 16080970)
+    tst_get_next_val(16080970, 21629792)
+    tst_get_next_val(21629792, 17289845)
+    tst_get_next_val(17289845, 24592653)
 
 
 pos = (1, 1)
