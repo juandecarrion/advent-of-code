@@ -10,7 +10,7 @@ input_str = open(input_file).read().rstrip()
 lines = input_str.split("\n")
 
 
-count: dict[int, int] = {}
+count= {}
 
 for l in lines:
     number = int(l)
@@ -19,8 +19,8 @@ for l in lines:
     else:
         count[number] = 1
 
-most_common = sorted(count, key=count.get, reverse=True)[:3]
-less_common = sorted(count, key=count.get, reverse=False)[:3]
+most_common = sorted(count, key=count.__getitem__, reverse=True)[:3]
+less_common = sorted(count, key=count.__getitem__, reverse=False)[:3]
 
 p1 = 0
 p2 = 0
