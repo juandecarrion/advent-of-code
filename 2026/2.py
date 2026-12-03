@@ -1,3 +1,4 @@
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +21,7 @@ tcs1 = {
 }
 
 
+@lru_cache(maxsize=None)
 def dist(current, target):
     if current == target:
         return 6
@@ -31,21 +33,62 @@ def dist(current, target):
 def part1(s):
     place = 'r'
 
-    _answer = 0
+    result = 0
     for target in s:
-        _answer += dist(place, target)
+        result += dist(place, target)
         place = target
 
-    return _answer
+    return result
 
-for program, answer in tcs1.items():
-    assert part1(program) == answer
+for program, distance in tcs1.items():
+    assert part1(program) == distance
+
+
+tcs2 = {
+    "rybryb": 32,
+    "vrvbvg": 33,
+    "groovyyoyo": 55,
+    "roygbvroygbvroygbv": 103,
+}
+
+
+def find_next_target(s, place):
+    s = list(s)
+    max_distance = 0
+    next_target = None
+    for c in s:
+        _distance = dist(place, c)
+        if _distance > max_distance:
+            next_target = c
+            max_distance = _distance
+    s.pop(s.index(next_target))
+    return "".join(s), next_target
+
+
+
+
+def part2(s):
+    place = "r"
+
+    _result = 0
+    while len(s):
+        s, next_place = find_next_target(s, place)
+        _result += dist(place, next_place)
+        place = next_place
+
+    return _result
+
+
+for program, distance in tcs2.items():
+    result = part2(program)
+    assert result == distance
+
 
 p1 = 0
 p2 = 0
 
 p1 += part1(input_str)
-p2 += 0
+p2 += part2(input_str)
 
 
 print(p1)
