@@ -23,7 +23,6 @@ TC1 = {
 
 
 def find_pattern_size(s):
-    pattern = s
     for chunk_size in range(1, len(s)):
         chunks = [s[i : i + chunk_size] for i in range(0, len(s), chunk_size)]
         pattern = chunks.pop(0)
@@ -46,6 +45,10 @@ for tc, expected in TC1.items():
 
 for l in D.splitlines():
     ans1 += find_pattern_size(l)
+
+joint_s = "".join(D.splitlines())
+
+ans2 = find_pattern_size(joint_s)
 
 print(ans1)
 print(ans2)
