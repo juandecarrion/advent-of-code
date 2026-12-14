@@ -1,79 +1,42 @@
 from pathlib import Path
 
-TEST = 0
+TEST = False
 print(f"{TEST=}")
 
 day = Path(__file__).stem
-input_file = f"{day}.{TEST}.txt" if TEST else f"{day}.txt"
-input_str = open(input_file).read().rstrip()
-lines = input_str.split("\n")
-
-p1 = 0
-p2 = 0
-
-
-def to_grid(_lines):
-    result = {}
-    for x in range(len(_lines)):
-        for y in range(len(_lines[x])):
-            result[(x, y)] = _lines[x][y]
-    return result
+input_file = f"{day}.test.txt" if TEST else f"{day}.txt"
+D = Path(input_file).read_text().strip()
+G = [list(row) for row in D.splitlines()]
+R = len(G)
+C = len(G[0])
 
 
-grid = to_grid(lines)
+P = []
+for r in range(R):
+    for c in range(C):
+        if G[r][c] == "#":
+            P.append((r, c))
+PS = set(P)
 
-for x in range(len(lines)):
-    for y in range(len(lines[x])):
-        if grid[x, y] == "#":
-            offset = 1
-            while x + offset < len(lines) and y + offset < len(lines[x]):
-                if (True and
-                        grid[x + offset, y] == "#" and
-                        grid[x, y + offset] == "#" and
-                        grid[x + offset, y + offset] == "#"):
-                    p1 += 1
-                    p2 += 1
-                offset += 1
+ans1 = 0
+ans2 = 0
 
-for x in range(len(lines)):
-    for y in range(len(lines[x])):
-        if grid[x, y] == "#":
-            offset = 1
-            while (True and
-                   x + offset < len(lines) and
-                   y + offset < len(lines[x])
-            ):
-                if (True and
-                        grid[x + offset, y] == "#" and
-                        grid[x, y + offset] == "#" and
-                        grid[x + offset, y + offset] == "#"):
-                    p2 += 1
-                offset += 1
+for p0 in P:
+    for p1 in P:
+        r0, c0 = p0
+        r1, c1 = p1
 
-print(p1)
-print(p2)
-pass
+        dr = r1 - r0
+        dc = c1 - c0
 
-"""
-#.#.#
-.#.#.
-..#..
-.....
-#...#
-"""
+        r2, c2 = r1 + dc, c1 - dr
+        r3, c3 = r2 - dr, c2 - dc
 
-"""
-#.#.#........
-#...#........
-..#..........
-.............
-#...#........
-"""
+        if r0 <= r1 and c0 < c1 and (r2, c2) in PS and (r3, c3) in PS:
+            if r0 == r1:
+                ans1 += 1
+            ans2 += 1
 
-"""
-#.....#......
-.............
-.............
-.............
-#...#........
-"""
+
+print(ans1)
+print(ans2)

@@ -1,50 +1,54 @@
 from pathlib import Path
 
-TEST = 1
+TEST = False
 print(f"{TEST=}")
 
 day = Path(__file__).stem
-input_file = f"{day}.{TEST}.txt" if TEST else f"{day}.txt"
-input_str = open(input_file).read().rstrip()
-lines = input_str.split("\n")
+input_file = f"{day}.test.txt" if TEST else f"{day}.txt"
+D = Path(input_file).read_text().strip()
 
 
-def split_into_chunks(s, chunk_size):
-    return list(s[0 + i:chunk_size + i] for i in range(0, len(s), chunk_size))
+ans1 = 0
+ans2 = 0
 
 
-def calc_p1(s):
-    min_chunk_size = 1
-
-    works = False
-
-    while min_chunk_size < len(s):
-        chunks = split_into_chunks(s, min_chunk_size)
-        pass
-        min_chunk_size += 1
-    
-
-def main():
-    p1 = 0
-    p2 = 0
-
-    tc1 = {
-        "rgbrgbrgbr": 3,
-        "?rv": 2,
-        "o??v???y": 5,
-        "??bg?v??": 4,
-        "??b?????": 1,
-        "???": 1,
-    }
-
-    for s, expected_result in tc1.items():
-        result = calc_p1(s)
-        assert result == expected_result
-
-    print(p1)
-    print(p2)
-    pass
+TC1 = {
+    "rgbrgbrgbr": 3,
+    "?rv": 2,
+    "o??v???y": 5,
+    "??bg?v??": 4,
+    "??b?????": 1,
+    "???": 1,
+}
 
 
-if __name__ == "__main__":
-    main()
+def find_pattern_size(s):
+    for chunk_size in range(1, len(s)):
+        chunks = [s[i : i + chunk_size] for i in range(0, len(s), chunk_size)]
+        pattern = chunks.pop(0)
+        matches = True
+        for chunk in chunks:
+            for i in range(len(chunk)):
+                if pattern[i] == "?":
+                    pattern = pattern[:i] + chunk[i] + pattern[i + 1 :]
+                elif chunk[i] != "?" and chunk[i] != pattern[i]:
+                    matches = False
+                    break
+        if matches:
+            return chunk_size
+    return len(s)
+
+
+for tc, expected in TC1.items():
+    result = find_pattern_size(tc)
+    assert result == expected
+
+for l in D.splitlines():
+    ans1 += find_pattern_size(l)
+
+joint_s = "".join(D.splitlines())
+
+ans2 = find_pattern_size(joint_s)
+
+print(ans1)
+print(ans2)
